@@ -1,0 +1,14 @@
+factors 21 34
+spectral 3200 cells, tail [1.000101620661441675036508987058318225 +/- 5.41e-37] [1.000107261416215544849529411145374257 +/- 4.64e-37]
+moment 33 angles [1.01477073756483939262431244152993670 +/- 1.45e-36]
+single pair [1.1850410382633320235826857575166892333 +/- 6.01e-38]
+strip [3.66445372814551671061403864388393760 +/- 4.10e-36]
+rejected integer indices and weights
+rejected order/range
+rejected high-frequency tail
+rejected spectral interval 0
+rejected exponential moment 0
+ACCEPT numerical inequalities
+direct Poisson cost 3.6644537281455167106140385690478
+exact Laurent recurrence through 48 at four dilations
+periodic sweep min 1.0001019, finite-T sampled directional cost 0.7439611

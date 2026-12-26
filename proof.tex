@@ -1,0 +1,288 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={How quiet can a moving pressure patch be?},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}FLUID MECHANICS \quad / \quad WAVE RESISTANCE}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+{\huge\bfseries\color{ink}How quiet can a moving pressure patch be?\par}
+\smallskip
+{\large\color{green}An exponential design limit for deep-water wave resistance\par}
+\smallskip
+Xinglang Zhang \quad Independent Researcher\qquad Zhiqing Cui \quad HKUST
+
+\subt{Physical question}
+A steady positive surface load with fixed total force travels at speed $U$ on infinitely deep water. Allow the shape of the load to change as its available footprint grows. Within linear gravity-wave theory, how rapidly can the outgoing wave drag disappear? A circular footprint might suggest a circularly symmetric pressure. We show that such a restriction loses an exponential factor.
+
+\subt{Model}
+Write $\kappa=g/U^2$ and use $\kappa^{-1}$ as length unit. Let $p\in C_c^\infty(\R^2)$ be nonnegative, supported in the closed disk of radius $R$ about zero, with integral one. Put
+\[
+ \widehat p(k)=\int\ee^{i k\cdot X}p(X)\dd X,\quad
+ k(t)=(\sqrt{1+t^2},t\sqrt{1+t^2}),\quad
+ D(R)=\inf_p\int_{\R}(1+t^2)^{3/2}|\widehat p(k(t))|^2\dd t .
+\]
+The infimum allows a new pressure for each $R$. The model has no constraint on gradients, shape complexity or minimum feature size. Page 2 gives the drag normalization.
+
+\subt{Open problem}
+Determine the sharp number $\Xi$ in $D(R)=\exp(-2\Xi R+o(R))$. An exact evaluation or matching certified upper and lower bounds with arbitrarily small prescribed gap would answer the question.
+
+\subt{Partial theorem offered for review}
+The limit exists and obeys
+\[
+ \boxed{\quad 1.34 < \frac{500}{373} \le \Xi < \frac{733}{200}=3.665 .\quad}
+\]
+The corresponding number with radial pressures is exactly $1$. For unrestricted pressures the universal upper bound follows from analytic continuation along the dispersion curve. The lower bound uses positive measures with complementary bands of attenuation and a controlled deletion of mass. The proof uses finite numerical inequalities for which we supply a ball-arithmetic checker.
+
+\smallskip
+{\small\color{green}The sharp unrestricted constant remains open in this work.}
+
+\page{1 \quad What the drag samples}
+Assume an inviscid incompressible fluid, the usual small-amplitude irrotational response, no surface tension, no lateral walls and an outgoing wake. Choose $x$ along the motion. Let $W$ denote the total applied vertical force and $\rho_f$ the fluid density. With physical position $X_{\rm ph}$ the dimensional pressure is $W\kappa^2 p(\kappa X_{\rm ph})$.
+
+Equations (1)--(2) of Tuck and Lazauskas [1] yield the dimensional drag
+\[
+ \frac{\kappa^2 W^2}{2\pi\rho_f U^2}
+ \int_{-\pi/2}^{\pi/2}\sec^5\theta\,
+ \left|\widehat p\big(\sec\theta,\sec^2\theta\sin\theta\big)\right|^2\dd\theta .
+\]
+The resonant condition $U^2 k_{{\rm ph},x}^2=g|k_{\rm ph}|$ gives $k_x^2=|k|$ in our units. With $t=\tan\theta$ the argument becomes $k(t)$ and $\sec^5\theta\dd\theta=(1+t^2)^{3/2}\dd t$.
+
+One can also recover the angular power from the outgoing pole in [2, Eq.~(3.2)]. In polar coordinates with dimensional radius $q$, its real drag contribution contains $|q\cos\theta|q$ from the numerator, $q\dd q$ from area and
+\[
+ \delta(g q-U^2 q^2\cos^2\theta).
+\]
+At the positive root the derivative has magnitude $g$. Hence $q^3|\cos\theta|/g$ is proportional to $|\sec\theta|^5$. Opposite directions pair by reality. The zero root carries no weight.
+
+\subt{Position relative to earlier work}
+Reference [1] optimizes over a rectangular region at specified speeds, including nonnegativity and finite patch discretizations. Reference [2] studies the effect of anisotropy, including elliptical Gaussian pressures. The present target concerns all smooth positive-load designs on growing disks, including sequences that vary their internal scales.
+
+For a physical disk radius $L$, $R=gL/U^2$ equals the inverse squared Froude number based on $L$. The limit is within the stated linear model. It does not assess whether viscous drag, capillary waves, nonlinear corrections or actuator constraints dominate the residual drag at large $R$.
+
+\page{2 \quad From an integral to a uniform norm}
+For a probability measure $\mu$ supported on the radius-$R$ disk define
+\[
+ M(\mu)=\sup_{t\in\R}|\widehat\mu(k(t))|,\qquad m(R)=\inf_\mu M(\mu).
+\]
+The strip estimate on pages 4--5 gives $m(R)\ge\exp(-3.665R)$. Convolution yields $m(R+S)\le m(R)m(S)$ by addition of supports and multiplication of transforms. Thus
+\[
+ \lim_{R\to\infty}\frac{-\log m(R)}R
+ =\sup_{S>0}\frac{-\log m(S)}S=:\xi .
+\]
+Indeed, each fixed $S$ fits $\lfloor R/S\rfloor$ times and $m$ is nonincreasing. A fixed smooth radial probability bump in the unit disk has finite drag integral $C$ by rapid Fourier decay. Convolving it with $\mu$ gives $D(R+1)\le C m(R)^2$.
+
+\subt{Reverse comparison}
+Write $D_p$ for the drag integral of a smooth admissible $p$ and $f(t)=\widehat p(k(t))$. Positivity of $D_p$ follows from the bound on $m$ and continuity. For $n\ge1$ and $|u-t|\le1$,
+\[
+ |f^{(n)}(u)|\le C_n(1+R)^n(1+|t|)^n .
+\]
+Each positive-order derivative of either component of $k$ is $O_n(1+|t|)$ there by differentiation. Each derivative falling on the exponential adds at most one spatial factor of norm $R$.
+
+When $D_p\le1$, take an interval from $t$ away from zero of length
+$\ell=D_p^{1/(2n+1)}/((1+R)(1+|t|))$.
+The Taylor polynomial of degree $n-1$ at $t$ has uniform error at most $C_nD_p^{n/(2n+1)}$. Evaluation at an endpoint on unit-length polynomials of bounded degree is bounded in $L^2$ by finite dimensionality. Rescaling and using the triangle inequality gives
+\[
+ |f(t)|\le C_n\big[\ell^{-1/2}(1+t^2)^{-3/4}\sqrt{D_p}
+                  +D_p^{n/(2n+1)}\big]
+ \le C_n'(1+R)^{1/2}D_p^{n/(2n+1)} .
+\]
+The last inequality holds for $D_p>1$ by $|f|\le1$. Taking infima yields $D(R)>0$ and \[\limsup(-\log D(R))/(2R)\le(1+1/(2n))\xi.\]
+Let $n\to\infty$ and use smoothing for the reverse bound. Thus $\Xi=\xi$. The argument also works in the radial class.
+\page{3 \quad A strip through the zero wavevector}
+Replace $\mu$ by its average with its central reflection. This takes the real part of its transform on real arguments and cannot increase $M$. For the averaged measure the function $f(t)=\widehat\mu(k(t))$ extends to an entire function, since
+\[
+ f(t)=\int\cos\!\left(\sqrt{1+t^2}(X_1+tX_2)\right)\dd\mu(X)
+\]
+has a power series in the squared argument, locally uniformly integrable by compact support. In particular $f(i)=1$. Thus $M>0$ by the identity theorem. Complex arguments satisfy
+\[
+ \log|f(t)|\le R\|\Im k(t)\|_2
+\]
+with either determination of the common root.
+
+Take $a>1$, $z=x+iy$, $0<x<\pi/2$ and $t=i a\sin z$. On $x=0$ we sample real $t$ and have $\log|f(t)|\le\log M$. On $x=\pi/2$, $t=i a\cosh y$, the transverse wavevector is real and
+\[
+ \log|f(t)|\le R b(y),\qquad b(y)=\sqrt{a^2\cosh^2y-1}.
+\]
+To control the ends of the strip subtract a harmonic term vanishing on both sides. Set
+\[
+ H(z)=\frac{a^2}{2}\sin(2x)\cosh(2y),\qquad
+ u(z)=\log|f(i a\sin z)|-R H(z).
+\]
+Indeed $H$ is a multiple of $\Re\sin(2z)$. For large $|y|$, uniformly in $x$, one can choose the sign of the root so that
+\[
+ k_2=t^2+\tfrac12+O(|t|^{-2}),\qquad
+ |\Im(t^2)|=\frac{a^2}{2}\sin(2x)|\sinh(2y)|\le H(z).
+\]
+Also $|k_1|=O_a(\ee^{|y|})$. Consequently the subharmonic function $u$ has an upper bound $O_{R,a}(1+\ee^{|y|})$. This growth control matters because the original logarithm can have order $\ee^{2|y|}$ at the ends.
+
+\page{4 \quad Harmonic measure and the upper bound}
+Under $z\mapsto\exp(2iz)$ the strip becomes the upper half-plane, with the right side mapped to the negative real axis. The Poisson density there, in the boundary coordinate $s$ and at $x+iy$, is
+\[
+ P_x(s-y)=\frac{\sin(2x)}{\pi(\cosh(2(s-y))+\cos(2x))}.
+\]
+Its mass is $2x/\pi$ by the argument function. The harmonic extension of the two majorants is therefore
+\[
+ V(z)=(1-2x/\pi)\log M+R\int_\R P_x(s-y)b(s)\dd s .
+\]
+The integral converges by the kernel's exponential decay. It gives the stated continuous side data at every finite height by Poisson convergence (the transformed data are integrable against $(1+s^2)^{-1}$ in the half-plane boundary variable). Also $V\ge\log M$. For $1<\gamma<2$ subtract from $u-V$ the positive harmonic function
+$\varepsilon\cos(\gamma(x-\pi/4))\cosh(\gamma y)$.
+It dominates at both distant ends uniformly in $x$. The maximum principle on rectangles and then $\varepsilon\downarrow0$ give $u\le V$.
+
+Take $x=\arcsin(1/a)$ and $y=0$. Now $t=i$, $H=\sqrt{a^2-1}$, and
+\[
+ \int_\R P_x(s)b(s)\dd s
+ =\frac{a\sin(2x)}{\pi}\int_0^\infty\frac{\dd s}{\sqrt{\cosh^2s-a^{-2}}}
+ =\frac{a\sin(2x)}{\pi}K(a^{-2})
+\]
+by $\tanh s=\cos\theta$, where $K(m)=\int_0^{\pi/2}(1-m\sin^2\theta)^{-1/2}\dd\theta$. It follows that
+\[
+ -\frac{\log M}{R}\le
+ \frac{\sqrt{a^2-1}+a\sin(2x)K(a^{-2})/\pi}{1-2x/\pi}.
+\]
+At $a=34/25$ the right side is below $3.665$. To certify this, expand $2K(m)/\pi$ in positive terms starting at $1$. The ratio from term $n-1$ to term $n$ is $m((2n-1)/(2n))^2$ by the binomial series and integration of even sine powers. Bound the remainder after term 80 by that term times $m/(1-m)$.
+
+\page{5 \quad The cost of imposing radial symmetry}
+For radial measures $\widehat\mu(k)$ on the real plane depends only on $|k|$. The radiating curve has $|k(t)|=1+t^2$ and hence covers every radius at least one. Put
+\[
+ g(w)=\int\ee^{iwX_1}\dd\mu(X).
+\]
+This entire even function satisfies $g(0)=1$, $|g(w)|\le\exp(R|\Im w|)$ and $M=\sup_{w\ge1}|g(w)|$ on the real line.
+
+On $0<\Re z<\pi$ consider $g(\cos z)\exp(-R\sin z)$. It is bounded by one since $|\Im\cos z|=\sin x|\sinh y|\le\Re\sin z$. Both side boundaries have modulus at most $M$. Applying the maximum principle to the modulus gives the same bound inside, for instance by subtracting $\varepsilon\cos((x-\pi/2)/2)\cosh(y/2)$ from the modulus as a barrier. Evaluation at $z=\pi/2$ yields $M\ge\exp(-R)$.
+
+\subt{A matching positive probability}
+Use a uniform random point $N$ on the unit sphere in three dimensions. Tilt its density by $\exp(RN_3)$ and normalize, then project to $(RN_1,RN_2)$. This gives a radial measure on the disk.
+For real $b\in\R^3$, rotation and the uniform distribution of $N_3$ on $[-1,1]$ give
+\[
+ \E\exp(b\cdot N)=\frac{\sinh\sqrt{b\cdot b}}{\sqrt{b\cdot b}}.
+\]
+The power series extends the identity to complex $b$ with a bilinear dot product. Divide the value at $b=R(iw,0,1)$ by the value at $R(0,0,1)$. For $w\ge1$ this yields
+\[
+ g(w)=\frac{R}{\sinh R}
+       \frac{\sin(R\sqrt{w^2-1})}{R\sqrt{w^2-1}},
+ \qquad M=R/\sinh R .
+\]
+Removable values use continuity. The comparison on page 3 now gives radial drag $\exp(-2R+o(R))$ after optimization. The strict improvement below exploits the relation between directions and wavenumbers along the wake.
+\page{6 \quad Positive filters with known support}
+Let $T_n$ denote the Chebyshev polynomial of the first kind. For $0<h<\pi/2$, write $c=\cos h$, $\rho=\operatorname{arcosh}(1/c)$. Consider
+\[
+ A_{n,h}(s)=\frac{T_n(\cos(hs)/c)}{T_n(1/c)} .
+\]
+This is the characteristic function of a symmetric probability measure on $[-nh,nh]$. To see positivity, expand $T_n(d\cos u)$ in $d-1$ at $d=1$. The constant term is $\cos(nu)$. For $1\le j\le n$ the $j$th derivative at one equals
+\[
+ \cos^j u\, n\,2^{j-1}(j-1)!\,C_{n-j}^{j}(\cos u).
+\]
+This follows by differentiating $T_n'=n C_{n-1}^1$ (the sine multiple-angle identity) and the generating function
+\[
+ \sum_{m\ge0}C_m^j(\cos u)z^m=
+ (1-z\ee^{iu})^{-j}(1-z\ee^{-iu})^{-j}.
+\]
+Each Fourier coefficient on the right is nonnegative as a series in $z$. The same sign holds for powers of cosine. Thus all Fourier weights at $d=1/c$ are nonnegative, the degree bounds their support and normalization fixes total mass.
+
+\subt{An unbounded high-frequency band}
+For $B>0$ and $Y>0$ define
+\[
+ A_{Y,B}^\infty(v)=\frac{\cos(Y\sqrt{v^2-B^2})}{\cosh(YB)}.
+\]
+This is also a characteristic function of a symmetric probability on $[-Y,Y]$. In the previous construction take degree $N$, replace $\cos(hs)$ by $\cos(Yv/N)$ and $c$ by $\cos(YB/N)$. For large $N$ these are legitimate filters with rescaled argument. The quotient inside the numerator polynomial is
+$1-Y^2(v^2-B^2)/(2N^2)+O(N^{-4})$.
+The cosine or hyperbolic cosine formula for $T_N$ gives the displayed limit pointwise, including the threshold. Any weakly convergent subsequence on the common compact support realizes it. Both transform formulas extend to complex arguments by analyticity.
+
+\page{7 \quad Sharing attenuation between directions}
+On the real wake curve write $s=k_x\ge1$ and $v=|k_y|=s\sqrt{s^2-1}$. For a longitudinal filter choose $b>1$, $h=\pi/(1+b)$, with $c,\rho$ as on page 7. Define the conservative rate per unit support length by
+\[
+ F_b(s)=\frac1h
+ \begin{cases}
+ \rho,&1\le s\le b,\\
+ \rho-\operatorname{arcosh}(-\cos(hs)/c),&b<s\le 1+b,\\
+ 0,&s>1+b .
+ \end{cases}
+\]
+It is nonincreasing. Indeed $\cos(hs)$ crosses $-c$ at $b$ and reaches $-1$ at $1+b$. The Chebyshev formula and the trivial bound by one give $|A_{n,h}(s)|\le2\exp(-nhF_b(s))$.
+The transverse filter has a nondecreasing rate
+\[
+ J_B(v)=B-\sqrt{\max(0,B^2-v^2)},\quad
+ |A^\infty_{Y,B}(v)|\le2\exp(-YJ_B(v)).
+\]
+A single pair with $B=b\sqrt{b^2-1}$ and support widths in the ratio $h/\rho$ to $1/B$ already gives exponent $1/\sqrt{(h/\rho)^2+B^{-2}}$ by enclosing the product support in a disk. It exceeds $1.18$ at $b=1.88$.
+
+\subt{A finite family}
+Use rows $(i,n_i)$ in \texttt{widths.json} with lengths $L_i=10001 n_i/10^{11}$. For $i\le32$ set $b_i=1+i/32$ and use the associated $h_i,c_i,\rho_i$. For $i>32$ set $B_i=v(i/32)$. Define
+\[
+ F(s)=\sum_{i\le32}L_i F_{b_i}(s),\qquad
+ J(s)=\sum_{i>32}L_i J_{B_i}(v(s)).
+\]
+All sums use only listed rows. The finite checks on page 10 imply $F(s)+J(s)\ge1$ for every $s\ge1$. For a scale $T\to\infty$ add independent longitudinal displacements of degrees $\lfloor T L_i/h_i\rfloor$ and independent transverse ones of widths $T L_i$. The resulting probability $\mu_T$ has $M(\mu_T)=O(\ee^{-T})$. Every floor loses at most $\rho_i$ in the exponent and the number of factors is fixed.
+
+\page{8 \quad Trimming the rectangle into a disk}
+The independent sum $X$ with law $\mu_T$ lies in a rectangle. For a unit direction $e_\theta=(\cos\theta,\sin\theta)$ consider $\log\E\exp(17 e_\theta\cdot X)$. Write $u=17\cos\theta$, $w=17\sin\theta$ and define
+\begin{align*}
+ G(\theta)={}&\sum_{i\le32}\frac{L_i}{h_i}
+  \left[\operatorname{arcosh}\frac{\cosh(h_i u)}{c_i}-\rho_i\right]\\
+ &+\sum_{i>32}L_i\left[\sqrt{B_i^2+w^2}-B_i\right].
+\end{align*}
+Evaluating the transforms at imaginary arguments yields
+$\log\E\exp(17e_\theta\cdot X)\le T G(\theta)+O(1)$.
+For example each longitudinal factor contributes a ratio of hyperbolic cosines with arguments the degree times the two terms inside the square bracket. Use $\ee^x/2\le\cosh x\le\ee^x$ for $x\ge0$, then drop the floor from the nonnegative difference. The transverse terms work the same way.
+
+\subt{A finite angular test}
+Take $r=373/500$ and $\theta_j=j\pi/64$ for $0\le j\le32$. The checked inequalities are
+\[
+ 17 r\cos(\pi/128)-G(\theta_j)>1 .
+\]
+Reflections cover the whole circle by symmetry of the displacement law. Any point with $|X|>rT$ has projection greater than $rT\cos(\pi/128)$ along a checked or reflected direction, since the maximal angular error is $\pi/128$. Markov's inequality followed by a union bound therefore gives
+\[
+ \delta_T=\Pr\{|X|>rT\}=O(\ee^{-T}).
+\]
+
+Condition on the remaining disk to obtain $\nu_T$. Removing mass costs at most $\delta_T$ in absolute Fourier amplitude before renormalization. Thus
+\[
+ m(rT)\le M(\nu_T)\le\frac{M(\mu_T)+\delta_T}{1-\delta_T}
+   =O(\ee^{-T}).
+\]
+It follows that $\Xi\ge1/r$. The bounded loss of radius for smoothing has already been included in the comparison on page 3.
+\page{9 \quad What is certified}
+\begin{center}\includegraphics[width=.84\linewidth]{bands.png}\end{center}
+{\small\color{ink}The curves show the supplied design. In A the longitudinal contribution decays while the transverse contribution grows. In B only the dots enter the moment test. The angular margin between dots is paid through the cosine in the threshold.}
+
+\subt{Frequency intervals}
+Set $s_j=1+j/1600$. For $0\le j<3200$ check $F(s_{j+1})+J(s_j)>1$. Monotonicity covers each entire interval, including the square-root thresholds. Since every $i\le96$, all transverse filters have saturated for $s\ge3$. Check $\sum_{i>32}L_iB_i>1$ there.
+
+\texttt{verify.py} uses 128-bit ball arithmetic with exact integer branch comparisons. The smallest reported cell bound is about $1.00010162$, the tail about $1.00010726$ and the smallest moment margin $17r\cos(\pi/128)-G$ about $1.01477074$. Acceptance uses strict inequalities for each individual ball. The size and range checks specify a sufficient certificate format.
+
+\page{10 \quad Reproduction and remaining gap}
+Run \texttt{sh run.sh} from the materials folder. The default run checks the finite inequalities, then tries deliberately faulty certificates and runs independent diagnostics.
+
+\subt{Finding the rows}
+For $1\le i\le96$, start with lengths as continuous nonnegative variables. Use the spectral cells and saturated tail on page 10 as linear constraints with right side one. Minimize
+$\sum_{i\le32}L_i+0.54\sum_{i>32}L_i$.
+We rounded positive candidate lengths up in units of $10^{-7}$, ignored negligible solver outputs, and multiplied by $1.0001$ for slack. The moment test was made separately. The supplied rows are sufficient regardless of the optimization algorithm or its numerical accuracy. No optimality of this design is claimed.
+
+\subt{Independent diagnostics}
+\texttt{independent.py} integrates the strip kernel directly in the unbounded side coordinate, with no elliptic-integral routine. It computes Laurent weights by an exact rational three-term recurrence at four dilations through degree 48. It sweeps $1\le s\le4$ with the periodic Chebyshev envelope, including later lobes, and evaluates actual finite-scale exponential moments at $T=12000$. Sampled checks only diagnose errors. The continuum bounds depend on the proof and the inequalities in \texttt{verify.py}.
+
+\subt{Scope}
+The construction first uses independent coordinates, then conditions on a disk. More general joint measures may attenuate the curve faster. Conversely the strip argument only uses the support bound and normalization after symmetrizing. It leaves a substantial gap. A sharp answer must control the full wake curve and allow pressures that depend on $R$. A finite list of angles, a fixed rescaled profile or a fit to moderate radii would leave this step open.
+
+\subt{References}
+[1] E. O. Tuck and L. Lazauskas, \emph{Free-surface pressure distributions with minimum wave resistance}, ANZIAM J. 43 (2001), E75--E101.
+\href{https://doi.org/10.21914/anziamj.v43i0.467}{doi:10.21914/anziamj.v43i0.467}.
+
+[2] M. Benzaquen, A. Darmon and E. Rapha\"el, \emph{Wake pattern and wave resistance for anisotropic moving objects}, \href{https://arxiv.org/abs/1404.1699v1}{arXiv:1404.1699v1}, Sec.~3.
+
+\end{document}
